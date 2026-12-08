@@ -109,7 +109,7 @@ public class FosterPorterValdesErickRegEx {
             FosterPorterValdesErickRegEx djre = new FosterPorterValdesErickRegEx ();
 
             // TODO: put the regular expression for your local part here
-            String pattern4_localuser_variant = "TODO-LOCAL";
+            String pattern4_localuser_variant = "[a-z0-9!#$%&*+/=?^_`{|}~-]+(\\.[a-z0-9!#$%&*+/=?^_`{|}~-]+)*";
             String pattern4_domain = "TODO-DOMAIN";
             String pattern5 = pattern4_localuser_variant + "@" + pattern4_domain;
 
