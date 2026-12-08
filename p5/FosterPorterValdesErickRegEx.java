@@ -110,7 +110,7 @@ public class FosterPorterValdesErickRegEx {
 
             // TODO: put the regular expression for your local part here
             String pattern4_localuser_variant = "[a-z0-9!#$%&*+/=?^_`{|}~-]+(\\.[a-z0-9!#$%&*+/=?^_`{|}~-]+)*";
-            String pattern4_domain = "TODO-DOMAIN";
+            String pattern4_domain = "[a-z]+\\.[a-z]+";
             String pattern5 = pattern4_localuser_variant + "@" + pattern4_domain;
 
             if (args.length == 0) {
