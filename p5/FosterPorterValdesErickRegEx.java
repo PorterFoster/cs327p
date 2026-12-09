@@ -59,9 +59,9 @@ public class FosterPorterValdesErickRegEx {
             int startIndex = m.start();
             int endIndex = m.end();
 
-            System.out.println ("Pattern is found: start = " + startIndex + ", end = " + endIndex);
+            //System.out.println ("Pattern is found: start = " + startIndex + ", end = " + endIndex);
             String str0 = m.group (0);
-            System.out.println ("Group 0 = " + str0);
+            //System.out.println ("Group 0 = " + str0);
 
             //
             // Check https://docs.oracle.com/javase/tutorial/essential/regex/groups.html
@@ -109,8 +109,9 @@ public class FosterPorterValdesErickRegEx {
             FosterPorterValdesErickRegEx djre = new FosterPorterValdesErickRegEx ();
 
             // TODO: put the regular expression for your local part here
-            String pattern4_localuser_variant = "[a-z0-9!#$%&*+/=?^_`{|}~-]+(\\.[a-z0-9!#$%&*+/=?^_`{|}~-]+)*";
-            String pattern4_domain = "[a-z]+\\.[a-z]+";
+            String pattern4_localuser_variant = "([a-z0-9!#$%&*+/=?^_`{|}~-]+(\\.[a-z0-9!#$%&*+/=?^_`{|}~-]+)*|\"[a-z0-9!#$%&*+/=?^_`{|}~.-]+\")";
+            String pattern4_label = "[a-z0-9]([a-z0-9-]*[a-z0-9])?";
+            String pattern4_domain = "(" + pattern4_label + "(\\." + pattern4_label + ")*(?![a-z0-9-])|\\[[0-9]{1,3}(\\.[0-9]{1,3}){3}\\])";
             String pattern5 = pattern4_localuser_variant + "@" + pattern4_domain;
 
             if (args.length == 0) {
@@ -120,7 +121,8 @@ public class FosterPorterValdesErickRegEx {
 
             String text2 = djre.loadFile(args[0]);
             System.out.println ("My regular expression is " + pattern5);
-            System.out.println ("My regular expression works as follows: the FIRST part, ..., specifies ... ; the SECOND part, ..., specifies ... (TODO)");
+            System.out.println ("My regular expression works as follows: the FIRST part of local, [a-z0-9!#$%&*+/=?^_`{|}~-]+, specifies it must start with one or more lowercase letters a to z, digits 0-9, special characters excluding the single quote");
+            System.out.println("the SECOND part, , specifies ...");
 
             int totalCount = djre.search (pattern5, text2); // pattern5
             System.out.println ("The total # is " + totalCount);
